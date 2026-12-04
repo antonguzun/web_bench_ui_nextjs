@@ -38,12 +38,3 @@ jobs:
         run: |
           echo "Building..."
           npm run build
-      - name: rsync upload dist on server
-        uses: burnett01/rsync-deployments@6.0.0
-        with:
-          switches: -vzr --delete
-          path: dist/
-          remote_path: /home/www-data/web_bench_ui_next/dist
-          remote_host: ${{ secrets.HOST }}
-          remote_user: ${{ secrets.USERNAME }}
-          remote_key: ${{ secrets.DEPLOY_KEY }}
